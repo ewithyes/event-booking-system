@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37531.7 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventBookingSystem.Core", "EventBookingSystem.Core\EventBookingSystem.Core.csproj", "{60DF5B71-0DD9-4B49-A5E8-0627729EA810}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventBookingSystem.Console", "EventBookingSystem.Console\EventBookingSystem.Console.csproj", "{40BCC526-0794-43CF-A103-3B4C4E7F02DB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{60DF5B71-0DD9-4B49-A5E8-0627729EA810}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60DF5B71-0DD9-4B49-A5E8-0627729EA810}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60DF5B71-0DD9-4B49-A5E8-0627729EA810}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60DF5B71-0DD9-4B49-A5E8-0627729EA810}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40BCC526-0794-43CF-A103-3B4C4E7F02DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40BCC526-0794-43CF-A103-3B4C4E7F02DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40BCC526-0794-43CF-A103-3B4C4E7F02DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40BCC526-0794-43CF-A103-3B4C4E7F02DB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D1BFFF26-F58D-491C-BF0B-ADDAE6CACE15}
+	EndGlobalSection
+EndGlobal
