@@ -97,7 +97,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine("=== CONVENTIONS ===");
             Console.WriteLine();
 
-            var conventions = _conventionService.GetAll();
+            var conventions = _conventionService.GetAllWithGuests(); // metoda za ispis gostiju,, ef nav problem
 
             if (!conventions.Any())
             {
@@ -135,9 +135,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.Write("Capacity: ");
             var capacityInput = Console.ReadLine();
 
-            if (!DateTime.TryParse(startInput, out var startDate) ||
-                !DateTime.TryParse(endInput, out var endDate) ||
-                !int.TryParse(capacityInput, out var capacity))
+            if (!DateTime.TryParse(startInput, out var startDate) || !DateTime.TryParse(endInput, out var endDate) || !int.TryParse(capacityInput, out var capacity))
             {
                 ShowMessage("Invalid input.");
                 return;
@@ -145,18 +143,11 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             try
             {
-                var convention = new Convention(
-                    title ?? "",
-                    location ?? "",
-                    startDate,
-                    endDate,
-                    capacity
-                );
+                var convention = new Convention(title ?? "", location ?? "", startDate, endDate, capacity);
 
                 _conventionService.Add(convention);
 
-                ShowMessage(
-                    $"Convention '{convention.Title}' was created successfully.");
+                ShowMessage($"Convention '{convention.Title}' was created successfully.");
             }
             catch (ArgumentException ex)
             {
@@ -174,15 +165,13 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             if (!conventions.Any())
             {
-                ShowMessage(
-                    "A convention must exist before a guest can be added.");
+                ShowMessage("A convention must exist before a guest can be added.");
                 return;
             }
 
             foreach (var convention in conventions)
             {
-                Console.WriteLine(
-                    $"{convention.Id} - {convention.Title}");
+                Console.WriteLine($"{convention.Id} - {convention.Title}");
             }
 
             Console.WriteLine();
@@ -221,8 +210,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             _guestService.Add(guest);
 
-            ShowMessage(
-                $"{guest.Name} was added to {conventionToUpdate.Title}.");
+            ShowMessage($"{guest.Name} was added to {conventionToUpdate.Title}.");
         }
         private void ConfigureAccessPass()
         {
@@ -241,9 +229,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var c in conventions)
             {
-                Console.WriteLine(
-                    $"{c.Id} - {c.Title} | " +
-                    $"{c.StartDate:d} - {c.EndDate:d}");
+                Console.WriteLine($"{c.Id} - {c.Title} | {c.StartDate:d} - {c.EndDate:d}");
             }
 
             Console.WriteLine();
@@ -281,25 +267,17 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            Console.Write(
-                $"Valid from ({convention.StartDate:yyyy-MM-dd} - " +
-                $"{convention.EndDate:yyyy-MM-dd}): ");
+            Console.Write($"Valid from ({convention.StartDate:yyyy-MM-dd} - " + $"{convention.EndDate:yyyy-MM-dd}): ");
 
-            if (!DateTime.TryParse(
-                Console.ReadLine(),
-                out var validFrom))
+            if (!DateTime.TryParse(Console.ReadLine(), out var validFrom))
             {
                 ShowMessage("Invalid start date.");
                 return;
             }
 
-            Console.Write(
-                $"Valid until ({convention.StartDate:yyyy-MM-dd} - " +
-                $"{convention.EndDate:yyyy-MM-dd}): ");
+            Console.Write($"Valid until ({convention.StartDate:yyyy-MM-dd} - " + $"{convention.EndDate:yyyy-MM-dd}): ");
 
-            if (!DateTime.TryParse(
-                Console.ReadLine(),
-                out var validUntil))
+            if (!DateTime.TryParse(Console.ReadLine(), out var validUntil))
             {
                 ShowMessage("Invalid end date.");
                 return;
@@ -313,11 +291,9 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            if (validFrom.Date < convention.StartDate.Date ||
-                validUntil.Date > convention.EndDate.Date)
+            if (validFrom.Date < convention.StartDate.Date || validUntil.Date > convention.EndDate.Date)
             {
-                ShowMessage(
-                    "Pass validity must be within convention dates.");
+                ShowMessage("Pass validity must be within convention dates.");
                 return;
             }
 
@@ -328,33 +304,15 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 switch (typeChoice)
                 {
                     case "1":
-                        pass = new GeneralPass(
-                            0,
-                            basePrice,
-                            validFrom,
-                            validUntil,
-                            capacity
-                        );
+                        pass = new GeneralPass(0, basePrice, validFrom, validUntil, capacity);
                         break;
 
                     case "2":
-                        pass = new StandardPass(
-                            0,
-                            basePrice,
-                            validFrom,
-                            validUntil,
-                            capacity
-                        );
+                        pass = new StandardPass(0,basePrice,validFrom,validUntil,capacity );
                         break;
 
                     case "3":
-                        pass = new VIPPass(
-                            0,
-                            basePrice,
-                            validFrom,
-                            validUntil,
-                            capacity
-                        );
+                        pass = new VIPPass( 0, basePrice, validFrom, validUntil, capacity);
                         break;
 
                     default:
@@ -368,9 +326,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 _context.AccessPasses.Add(pass);
                 _context.SaveChanges();
 
-                ShowMessage(
-                    $"{pass.Name} added successfully. " +
-                    $"Final price: {pass.GetPrice():0.00}");
+                ShowMessage( $"{pass.Name} added successfully. " + $"Final price: {pass.GetPrice():0.00}");
             }
             catch (ArgumentException ex)
             {
@@ -407,8 +363,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            var convention =
-                _conventionService.FindById(conventionId);
+            var convention = _conventionService.FindById(conventionId);
 
             if (convention == null)
             {
@@ -416,15 +371,11 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            var guests =
-                _guestService
-                    .GetGuestsByConvention(conventionId)
-                    .ToList();
+            var guests =_guestService.GetGuestsByConvention(conventionId).ToList();
 
             if (!guests.Any())
             {
-                ShowMessage(
-                    "This convention does not have any guests.");
+                ShowMessage("This convention does not have any guests.");
                 return;
             }
 
@@ -433,8 +384,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var guest in guests)
             {
-                Console.WriteLine(
-                    $"{guest.Id} - {guest.Name}");
+                Console.WriteLine($"{guest.Id} - {guest.Name}");
             }
 
             Console.WriteLine();
@@ -446,13 +396,11 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            var selectedGuest =
-                guests.FirstOrDefault(g => g.Id == guestId);
+            var selectedGuest = guests.FirstOrDefault(g => g.Id == guestId);
 
             if (selectedGuest == null)
             {
-                ShowMessage(
-                    "Selected guest does not belong to this convention.");
+                ShowMessage("Selected guest does not belong to this convention.");
                 return;
             }
 
@@ -503,23 +451,17 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             if (type != AddOnType.SendIn)
             {
-                Console.Write(
-                    $"Date ({convention.StartDate:yyyy-MM-dd} - " +
-                    $"{convention.EndDate:yyyy-MM-dd}): ");
+                Console.Write($"Date ({convention.StartDate:yyyy-MM-dd} - " + $"{convention.EndDate:yyyy-MM-dd}): ");
 
-                if (!DateTime.TryParse(
-                    Console.ReadLine(),
-                    out var parsedDate))
+                if (!DateTime.TryParse(Console.ReadLine(),out var parsedDate))
                 {
                     ShowMessage("Invalid date.");
                     return;
                 }
 
-                if (parsedDate.Date < convention.StartDate.Date ||
-                    parsedDate.Date > convention.EndDate.Date)
+                if (parsedDate.Date < convention.StartDate.Date || parsedDate.Date > convention.EndDate.Date)
                 {
-                    ShowMessage(
-                        "Add-on date must be within convention dates.");
+                    ShowMessage("Add-on date must be within convention dates.");
                     return;
                 }
 
@@ -536,12 +478,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             try
             {
-                var addOn = new AddOn(
-                    type,
-                    price,
-                    date,
-                    capacity
-                );
+                var addOn = new AddOn(type, price, date, capacity);
 
                 addOn.Guest = selectedGuest;
                 addOn.GuestId = selectedGuest.Id;
@@ -549,8 +486,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 _context.AddOns.Add(addOn);
                 _context.SaveChanges();
 
-                ShowMessage(
-                    $"{type} add-on added for {selectedGuest.Name}.");
+                ShowMessage($"{type} add-on added for {selectedGuest.Name}.");
             }
             catch (ArgumentException ex)
             {
@@ -574,14 +510,8 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var order in orders)
             {
-                Console.WriteLine(
-                    $"Order #{order.Id} | " +
-                    $"Attendee ID: {order.AttendeeId} | " +
-                    $"Convention ID: {order.ConventionId} | " +
-                    $"Status: {order.Status} | " +
-                    $"Total: {order.TotalPrice:0.00}");
+                Console.WriteLine($"Order #{order.Id} | Attendee ID: {order.AttendeeId} | Convention ID: {order.ConventionId} | Status: {order.Status} | Total: {order.TotalPrice:0.00}");
             }
-
             Pause();
         }
 
@@ -614,8 +544,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            var convention =
-                _conventionService.FindById(conventionId);
+            var convention = _conventionService.FindById(conventionId);
 
             if (convention == null)
             {
@@ -629,18 +558,11 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine(
                 $"Revenue: {_conventionService.GetRevenue(conventionId):0.00}");
 
-            Console.WriteLine(
-                $"Available capacity: " +
-                $"{_conventionService.GetAvailableCapacity(conventionId)}");
+            Console.WriteLine($"Available capacity:{_conventionService.GetAvailableCapacity(conventionId)}");
 
-            var mostPopularGuest =
-                _conventionService.GetMostPopularGuest(conventionId);
+            var mostPopularGuest = _conventionService.GetMostPopularGuest(conventionId);
 
-            Console.WriteLine(
-                mostPopularGuest == null
-                    ? "Most popular guest: No bookings yet"
-                    : $"Most popular guest: {mostPopularGuest.Name}");
-
+            Console.WriteLine(mostPopularGuest == null ? "Most popular guest: No bookings yet" : $"Most popular guest: {mostPopularGuest.Name}");
             Pause();
         }
 

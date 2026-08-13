@@ -36,7 +36,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 Console.WriteLine();
 
                 Console.WriteLine("1. Browse conventions");
-                Console.WriteLine("2. Book convention");
+                Console.WriteLine("2. Get tickets");
                 Console.WriteLine("3. My orders");
                 Console.WriteLine("4. Cancel order");
                 Console.WriteLine("0. Logout");
@@ -53,7 +53,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                         break;
 
                     case "2":
-                        BookConvention(attendee);
+                        GetTickets(attendee);
                         break;
 
                     case "3":
@@ -80,7 +80,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine("=== AVAILABLE CONVENTIONS ===");
             Console.WriteLine();
 
-            var conventions = _conventionService.GetAll();
+            var conventions = _conventionService.GetAllWithGuests(); // metoda za ispis gostiju,, ef nav problem
 
             if (!conventions.Any())
             {
@@ -91,19 +91,16 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var convention in conventions)
             {
-                Console.WriteLine(
-                    $"{convention.Id} - {convention.Title} | " +
-                    $"{convention.Location} | " +
-                    $"{convention.StartDate:d} - {convention.EndDate:d}");
+                Console.WriteLine(convention);
             }
 
             Pause();
         }
 
-        private void BookConvention(Attendee attendee)
+        private void GetTickets(Attendee attendee)
         {
             Console.Clear();
-            Console.WriteLine("=== BOOK CONVENTION ===");
+            Console.WriteLine("=== GET TICKETS ===");
             Console.WriteLine();
 
             var conventions = _conventionService.GetAll();
@@ -116,8 +113,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var c in conventions)
             {
-                Console.WriteLine(
-                    $"{c.Id} - {c.Title}");
+                Console.WriteLine($"{c.Id} - {c.Title}");
             }
 
             Console.WriteLine();
@@ -144,15 +140,9 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             try
             {
-                var order = _orderService.CreateOrder(
-                    attendee,
-                    convention,
-                    accessPass,
-                    addOns
-                );
+                var order = _orderService.CreateOrder(attendee, convention, accessPass, addOns);
 
-                ShowMessage(
-                    $"Order #{order.Id} created successfully. " +
+                ShowMessage($"Order #{order.Id} created successfully." +
                     $"Total: {order.TotalPrice:0.00}");
             }
             catch (InvalidOperationException ex)
@@ -168,33 +158,25 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine($"=== PASSES - {convention.Title} ===");
             Console.WriteLine();
 
-            var passes = _context.AccessPasses
-                .Where(p => p.ConventionId == convention.Id)
-                .ToList();
+            //da je servis za passes implementiran, ovi LINQ upiti bi bili tu
+            var passes = _context.AccessPasses.Where(p => p.ConventionId == convention.Id).ToList();
 
             if (!passes.Any())
             {
                 Console.WriteLine("No access passes available.");
                 Console.WriteLine();
-                Console.WriteLine(
-                    "You may still purchase a Send-In add-on.");
+                Console.WriteLine("You may still purchase a Send-In add-on.");
                 Pause();
-
                 return null;
             }
 
             foreach (var pass in passes)
             {
-                Console.WriteLine(
-                    $"{pass.Id} - {pass.Name} | " +
-                    $"{pass.ValidFrom:d} - {pass.ValidUntil:d} | " +
-                    $"{pass.GetPrice():0.00} | " +
-                    $"Available: {pass.Capacity - pass.SoldCount}");
+                Console.WriteLine($"{pass.Id} - {pass.Name} | {pass.ValidFrom:d} - {pass.ValidUntil:d} | {pass.GetPrice():0.00} | Available: {pass.Capacity - pass.SoldCount}");
             }
 
             Console.WriteLine();
-            Console.WriteLine(
-                "Enter pass ID, or 0 to continue without a pass:");
+            Console.WriteLine("Enter pass ID, or 0 to continue without a pass:");
 
             if (!int.TryParse(Console.ReadLine(), out var passId))
                 return null;
@@ -221,46 +203,32 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine($"=== ADD-ONS - {convention.Title} ===");
             Console.WriteLine();
 
-            var addOns = _context.AddOns
-                .Include(a => a.Guest)
-                .Where(a =>
-                    a.Guest.ConventionId == convention.Id)
-                .ToList();
+            //ponovo LINQ,,, po obrascu zadatka bi trebalo u servis
+            var addOns = _context.AddOns.Include(a => a.Guest).Where(a => a.Guest.ConventionId == convention.Id).ToList();
 
             if (!addOns.Any())
             {
                 Console.WriteLine("No add-ons available.");
                 Pause();
-
                 return new List<AddOn>();
             }
 
             foreach (var addOn in addOns)
             {
-                var date =
-                    addOn.Date.HasValue
-                        ? addOn.Date.Value.ToString("d")
-                        : "Send-In";
-
-                Console.WriteLine(
-                    $"{addOn.Id} - " +
-                    $"{addOn.Guest.Name} | " +
-                    $"{addOn.Type} | " +
-                    $"{date} | " +
-                    $"{addOn.Price:0.00} | " +
-                    $"Available: {addOn.Capacity - addOn.BookedCount}");
+                var date = addOn.Date.HasValue ? addOn.Date.Value.ToString("d") : "Send-In";
+                Console.WriteLine($"{addOn.Id} - {addOn.Guest.Name} | {addOn.Type} | {date} | {addOn.Price:0.00} | Available: {addOn.Capacity - addOn.BookedCount}");
             }
 
             Console.WriteLine();
-            Console.WriteLine(
-                "Enter add-on IDs separated by commas.");
-            Console.WriteLine(
-                "Press Enter if you do not want any add-ons.");
+            Console.WriteLine("Enter add-on IDs separated by commas.");
+            Console.WriteLine("Press Enter if you do not want any add-ons.");
 
             var input = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(input))
+            {
                 return new List<AddOn>();
+            }
 
             var selectedIds = input
                 .Split(',')
@@ -270,9 +238,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 .Distinct()
                 .ToList();
 
-            return addOns
-                .Where(a => selectedIds.Contains(a.Id))
-                .ToList();
+            return addOns.Where(a => selectedIds.Contains(a.Id)).ToList();
         }
 
         private void ViewMyOrders(Attendee attendee)
@@ -282,8 +248,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine("=== MY ORDERS ===");
             Console.WriteLine();
 
-            var orders =
-                _orderService.GetByAttendeeId(attendee.Id);
+            var orders = _orderService.GetByAttendeeId(attendee.Id);
 
             if (!orders.Any())
             {
@@ -294,11 +259,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var order in orders)
             {
-                Console.WriteLine(
-                    $"Order #{order.Id} | " +
-                    $"Convention ID: {order.ConventionId} | " +
-                    $"Status: {order.Status} | " +
-                    $"Total: {order.TotalPrice:0.00}");
+                Console.WriteLine($"Order #{order.Id} | Convention ID: {order.ConventionId} | Status: {order.Status} | Total: {order.TotalPrice:0.00}");
             }
 
             Pause();
@@ -311,11 +272,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
             Console.WriteLine("=== CANCEL ORDER ===");
             Console.WriteLine();
 
-            var orders =
-                _orderService.GetByAttendeeId(attendee.Id)
-                    .Where(o =>
-                        o.Status != Core.Enums.OrderStatus.Canceled)
-                    .ToList();
+            var orders = _orderService.GetByAttendeeId(attendee.Id) .Where(o => o.Status != Core.Enums.OrderStatus.Canceled).ToList();
 
             if (!orders.Any())
             {
@@ -325,10 +282,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
 
             foreach (var o in orders)
             {
-                Console.WriteLine(
-                    $"{o.Id} - " +
-                    $"Convention ID: {o.ConventionId} | " +
-                    $"Total: {o.TotalPrice:0.00}");
+                Console.WriteLine($"{o.Id} - Convention ID: {o.ConventionId} | Total: {o.TotalPrice:0.00}");
             }
 
             Console.WriteLine();
@@ -340,13 +294,11 @@ namespace EventBookingSystem.ConsoleApp.Menus
                 return;
             }
 
-            var order =
-                orders.FirstOrDefault(o => o.Id == orderId);
+            var order = orders.FirstOrDefault(o => o.Id == orderId);
 
             if (order == null)
             {
-                ShowMessage(
-                    "You can only cancel one of your own active orders.");
+                ShowMessage("You can only cancel one of your own active orders.");
                 return;
             }
 
@@ -354,8 +306,7 @@ namespace EventBookingSystem.ConsoleApp.Menus
             {
                 _orderService.CancelOrder(orderId);
 
-                ShowMessage(
-                    $"Order #{orderId} was canceled.");
+                ShowMessage($"Order #{orderId} was canceled.");
             }
             catch (InvalidOperationException ex)
             {

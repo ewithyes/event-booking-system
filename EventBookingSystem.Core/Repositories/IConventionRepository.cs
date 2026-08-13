@@ -14,6 +14,7 @@ namespace EventBookingSystem.Core.Repositories
         List<Convention>? GetAll();
         Convention? FindById(int id);
         void Update(Convention c);
+        List<Convention> GetAllWithGuests(); // rjesava ef nav problem prikazivanja veze cons - guests kada se ponovo pokrene app
 
     }
 }

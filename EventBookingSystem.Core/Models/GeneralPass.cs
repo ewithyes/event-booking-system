@@ -12,6 +12,10 @@ namespace EventBookingSystem.Core.Models
     {
         public GeneralPass(int id, double basePrice, DateTime validFrom, DateTime validUntil, int capacity) : base ( id, "General Pass", basePrice, validFrom, validUntil, capacity) 
         {
+            if (validFrom.Date != validUntil.Date)
+            {
+                throw new ArgumentException("General Pass can only be valid for one day.");
+            }
             PricingStrategy = new RegularPricingStrategy();  
         }
 

@@ -107,5 +107,9 @@ namespace EventBookingSystem.Core.Services
             }
             return _orderRepository.GetAll().Where(o => o.ConventionId == id && o.Status == OrderStatus.Confirmed).Sum(o => o.TotalPrice);
         }
+        public List<Convention> GetAllWithGuests()
+        {
+            return _repository.GetAllWithGuests();
+        }
     }
 }

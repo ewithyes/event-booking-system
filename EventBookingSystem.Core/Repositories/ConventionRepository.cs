@@ -1,13 +1,20 @@
-﻿using EventBookingSystem.Core.Models;
-using EventBookingSystem.Core.Repositories;
+﻿using EventBookingSystem.Core.Data;
+using EventBookingSystem.Core.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace EventBookingSystem.Core.Repositories {
+namespace EventBookingSystem.Core.Repositories
+{
     public class ConventionRepository : IConventionRepository
     {
         private readonly IGenericRepository<Convention> _genericRepository;
-        public ConventionRepository(IGenericRepository<Convention> genericRepository)
+        private readonly DatabaseContext _context; // nastavlja rjesavanje problema pomenutog u interfejsu
+
+        public ConventionRepository(
+            IGenericRepository<Convention> genericRepository,
+            DatabaseContext context)
         {
             _genericRepository = genericRepository;
+            _context = context;
         }
 
         public void Add(Convention c)
@@ -22,7 +29,7 @@ namespace EventBookingSystem.Core.Repositories {
 
         public Convention? FindById(int id)
         {
-           return _genericRepository.FindById(id);
+            return _genericRepository.FindById(id);
         }
 
         public List<Convention>? GetAll()
@@ -33,6 +40,11 @@ namespace EventBookingSystem.Core.Repositories {
         public void Update(Convention c)
         {
             _genericRepository.Update(c);
+        }
+
+        public List<Convention> GetAllWithGuests()
+        {
+            return _context.Conventions.Include(c => c.Guests).ToList();
         }
     }
 }

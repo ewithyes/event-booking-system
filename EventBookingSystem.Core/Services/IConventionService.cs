@@ -20,6 +20,7 @@ namespace EventBookingSystem.Core.Services
         int GetAvailableCapacity(int id);
         Guest? GetMostPopularGuest(int id);
         double GetRevenue(int id);
+        List<Convention> GetAllWithGuests();
 
 
 

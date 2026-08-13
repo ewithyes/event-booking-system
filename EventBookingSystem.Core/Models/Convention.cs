@@ -56,8 +56,14 @@ namespace EventBookingSystem.Core.Models
             var sb = new StringBuilder();
             sb.Append($"\nConvention: {Title}");
             sb.Append($"\nDuration: {StartDate:d} - {EndDate:d}");
-            sb.Append($"\nGosti:{string.Join(", ", Guests.Select(g=>g.Name))}");
-            return sb.ToString();
+            if (Guests.Any())
+            {
+                sb.Append($"\nGuests:{string.Join(", ", Guests.Select(g => g.Name))}");
+            } else
+            {
+                sb.Append($"\nNo logged guests yet.");
+            }
+                return sb.ToString();
         }
     }
 }
