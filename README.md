@@ -37,7 +37,7 @@ Three access pass types are implemented:
 
 - **General Pass** – basic single-day admission
 - **Standard Pass** – supports single or multi-day admission and bundle pricing (this is the con's business model - not exactly my idea)
-- **VIP Pass** – single-day with priority-related benefits
+- **VIP Pass** – supports single or multi-day admission and bundle pricing, with priority-related benefits
 
 Guests can have separately bookable add-ons such as:
 
