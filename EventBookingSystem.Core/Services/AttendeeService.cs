@@ -40,5 +40,15 @@ namespace EventBookingSystem.Core.Services
         {
             _repository.Update(a);
         }
+        public Attendee? FindByUsername(string username)
+        {
+            var attendee = _repository.GetAll();
+            return attendee.FirstOrDefault(a => a.Username.ToLower() == username.ToLower());
+        }
+        public bool UsernameExists(string username)
+        {
+            var attendee= _repository.GetAll();
+            return attendee.Any(a => a.Username.ToLower().Equals(username.ToLower()));
+        }
     }
 }

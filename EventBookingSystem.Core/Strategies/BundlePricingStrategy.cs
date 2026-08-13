@@ -17,9 +17,9 @@ namespace EventBookingSystem.Core.Strategies
             }
             this.discountPercentage = discount; 
         }
-        public double CalculatePrice(double basePrice)
+        public double CalculatePrice(double basePrice, int numberOfDays)
         {
-            return basePrice * (1 - discountPercentage);
+            return basePrice * numberOfDays * (1 - discountPercentage);
         }
     }
 }

@@ -52,7 +52,8 @@ namespace EventBookingSystem.Core.Models
 
         public double GetPrice()
         {
-            return PricingStrategy.CalculatePrice(BasePrice);
+            int numberOfDays = (ValidUntil.Date - ValidFrom.Date).Days + 1;
+            return PricingStrategy.CalculatePrice(BasePrice, numberOfDays);
         }
         public bool IsValidOn(DateTime date)
         {

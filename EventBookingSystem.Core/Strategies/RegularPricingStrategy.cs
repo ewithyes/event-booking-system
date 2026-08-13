@@ -8,9 +8,9 @@ namespace EventBookingSystem.Core.Strategies
 {
     public class RegularPricingStrategy : IPricingStrategy
     {
-        public double CalculatePrice(double basePrice)
+        public double CalculatePrice(double basePrice, int numberOfDays)
         {
-            return basePrice;
+            return basePrice*numberOfDays;
         }
     }
 }

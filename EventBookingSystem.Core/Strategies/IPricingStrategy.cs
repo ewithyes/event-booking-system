@@ -8,6 +8,6 @@ namespace EventBookingSystem.Core.Strategies
 {
     public interface IPricingStrategy
     {
-        double CalculatePrice(double basePrice);
+        double CalculatePrice(double basePrice, int numberOfDays);
     }
 }

@@ -13,5 +13,8 @@ namespace EventBookingSystem.Core.Services
         void Delete(Attendee a);
         List<Attendee> GetAll();
         void Update(Attendee a);
-        Attendee? FindById(int id);    }
+        Attendee? FindById(int id);
+        Attendee? FindByUsername(string username);
+        bool UsernameExists(string username);
+    }
 }
