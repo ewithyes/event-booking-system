@@ -12,12 +12,14 @@ namespace EventBookingSystem.Core.Models
     {
         public VIPPass(int id, double basePrice, DateTime validFrom, DateTime validUntil, int capacity) : base (id, "VIP Pass", basePrice, validFrom, validUntil, capacity)
         {
-            if (validFrom.Date != validUntil.Date)
+            if (validUntil.Date > validFrom.Date)
             {
-                throw new ArgumentException(
-                    "General Pass can only be valid for one day.");
+                PricingStrategy = new BundlePricingStrategy(0.10);
             }
-            PricingStrategy = new RegularPricingStrategy();
+            else
+            {
+                PricingStrategy = new RegularPricingStrategy();
+            }
         }
 
         public override PanelAccessType GetPanelAccess()

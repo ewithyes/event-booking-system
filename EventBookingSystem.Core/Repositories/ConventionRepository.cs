@@ -32,7 +32,7 @@ namespace EventBookingSystem.Core.Repositories
             return _genericRepository.FindById(id);
         }
 
-        public List<Convention>? GetAll()
+        public List<Convention> GetAll()
         {
             return _genericRepository.GetAll();
         }

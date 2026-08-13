@@ -28,7 +28,7 @@ internal class Program
 
             .BuildServiceProvider();
 
-        // automatska migracija,,, ai-generated, nisam se prije susrela sa ovim 
+        // automatska migracija,,, ai-generated - nisam se prije susrela sa ovim 
         using (var scope = serviceProvider.CreateScope())
         {
             var context = scope.ServiceProvider
