@@ -16,7 +16,7 @@ The application provides separate workflows for **Admin** and **Attendee** users
 - Configure access passes
 - Configure guest add-ons
 - View all orders
-- View convention statistic /reports:
+- View convention statistic / reports:
   - revenue
   - available capacity
   - most popular guest
@@ -85,7 +85,7 @@ The project demonstrates several OOP concepts:
 
 The application uses **Entity Framework Core with SQLite**.
 
-A generic repository, which entity-specific repositories inherit from, provides common CRUD operations, while services contain specific querying, as well as application and business logic.
+A generic repository, that entity-specific repositories delegate basic persistance operations to, provides common CRUD operations, while services contain specific querying, as well as application and business logic.
 
 EF Core migrations are automatically applied when the application starts, so the required database structure is automatically created on first run:
 
